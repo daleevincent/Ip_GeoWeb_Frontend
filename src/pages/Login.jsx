@@ -3,6 +3,8 @@ import { useNavigate } from "react-router-dom";
 import axios from "axios";
 import "../styles/global.css";
 
+const API = `${import.meta.env.VITE_API_URL || "http://localhost:8000"}/api`;
+
 function Login() {
   const navigate = useNavigate();
   const [email, setEmail] = useState("");
@@ -23,7 +25,7 @@ function Login() {
     }
     setLoading(true);
     try {
-      const response = await axios.post("http://localhost:8000/api/login", { email, password });
+      const response = await axios.post(`${API}/login`, { email, password });
       localStorage.setItem("token", response.data.token);
       navigate("/");
     } catch (err) {
